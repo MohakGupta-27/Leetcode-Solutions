@@ -1,48 +1,32 @@
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     int val;
- *     TreeNode left;
- *     TreeNode right;
- *     TreeNode() {}
- *     TreeNode(int val) { this.val = val; }
- *     TreeNode(int val, TreeNode left, TreeNode right) {
- *         this.val = val;
- *         this.left = left;
- *         this.right = right;
- *     }
- * }
- */
+ class Pair{
+    TreeNode node;
+    int idx;
+    Pair(TreeNode node , int idx){
+        this.node = node;
+        this.idx =idx;
+    }
+ }
 class Solution {
     public int widthOfBinaryTree(TreeNode root) {
-        if (root == null) return 0;
-        
-        Queue<Pair<TreeNode, Integer>> queue = new LinkedList<>();
-        queue.add(new Pair<>(root, 0));
-        int maxWidth = 0;
-        
-        while (!queue.isEmpty()) {
-            int levelLength = queue.size();
-            int levelStart = queue.peek().getValue();
-            int index = 0;
-            
-            for (int i = 0; i < levelLength; i++) {
-                Pair<TreeNode, Integer> pair = queue.poll();
-                TreeNode node = pair.getKey();
-                index = pair.getValue();
-                
-                if (node.left != null) {
-                    queue.add(new Pair<>(node.left, 2*index));
-                }
-                
-                if (node.right != null) {
-                    queue.add(new Pair<>(node.right, 2*index+1));
-                }
+        Queue<Pair>q = new LinkedList<>();
+        int max = 0;
+        q.offer(new Pair(root , 0));
+        while(!q.isEmpty()){
+            int size = q.size();
+            int f = q.peek().idx;
+            int l = 0;
+            for(int i = 0; i < size; i++){
+                Pair p = q.poll();
+                TreeNode curr = p.node;
+                int idx =p.idx;
+                l = idx;
+                if(curr.left!=null) q.offer(new Pair(curr.left , 2 * idx + 1));
+                if(curr.right!=null) q.offer(new Pair(curr.right , 2 * idx + 2));
             }
-            
-            maxWidth = Math.max(maxWidth, index - levelStart + 1);
+            int w = l- f+1;
+        max = Math.max(max , w);
         }
-        
-        return maxWidth;
+        return max;
+    
     }
 }
